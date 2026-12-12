@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meowy Christmas biology review</title>
+<meta name="claude:search" content="A Christmas-and-cats quiz game for reviewing four General Biology exams, 236 multiple-choice, true/false and matching questions. Players answer each question, get instant feedback and a hint after a wrong answer, and hang ornaments on a tree beside a calico cat in a Santa hat. Like a holiday flashcard or trivia game for studying.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e2a22;--ink:#f6f1e7;--muted:#b9cdc2;--pine:#1f6b45;--red:#c8263a;--deep:#8e1b2b;--gold:#f3c34b;--card:#fff;--cink:#1d1d22;--ok:#1d8a4e;--no:#c8263a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--deep);padding:18px 16px 14px;text-align:center;border-bottom:6px solid var(--gold);position:relative;z-index:1}
+h1{font:700 clamp(32px,6vw,52px)/1.05 "Mountains of Christmas",cursive;margin:0;color:#fff}
+header p{margin:6px 0 0;color:#f7d9dd}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start;position:relative;z-index:1}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.scene{position:sticky;top:12px;background:var(--deep);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0006}
+@media(max-width:860px){.scene{position:relative;top:0}}
+.scene svg{display:block;width:100%;height:auto}
+.bubble{position:absolute;left:44%;right:10px;top:12px;background:#fff;color:var(--cink);border-radius:14px;padding:8px 12px;font-weight:700;font-size:15px;text-align:center;box-shadow:0 3px 10px #0004}
+.bubble::after{content:"";position:absolute;right:22%;bottom:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#5e1220;text-align:center;padding:10px 4px}
+.stats b{display:block;font-size:24px;color:var(--gold);line-height:1.1}
+.stats span{font-size:13px;color:#f7d9dd}
+.bar{height:10px;background:#ffffff22}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.ctl{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #ffffff44;background:transparent;color:var(--ink);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#3a2600}
+select.ctl{font-size:16px;background:var(--bg)}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.card{background:var(--card);color:var(--cink);border-radius:18px;padding:20px;box-shadow:0 10px 30px #0006;border-top:10px solid var(--red);position:relative}
+.tag{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px;color:#5b5b66;font-weight:700}
+.tag .pill{background:#f1e4e6;color:var(--deep);border-radius:999px;padding:2px 10px}
+.group{margin:12px 0 0;font-size:14px;color:var(--pine);font-weight:800}
+.q{font-size:20px;font-weight:800;line-height:1.35;margin:8px 0 16px}
+.q em{font-style:normal;color:var(--red)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid #d9d3d6;background:#faf8f9;color:var(--cink);font-size:16px;transition:transform .1s,background .2s}
+.opt:hover:not(:disabled){border-color:var(--red);transform:translateX(3px)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.yes{background:#e3f6ea;border-color:var(--ok)}
+.opt.yes .k{background:var(--ok)}
+.opt.no{background:#fbe6e8;border-color:var(--no);opacity:.75;text-decoration:line-through}
+.opt.no .k{background:#999}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:12px;padding:12px 14px;display:none}
+.fb.show{display:block}
+.fb.good{background:#e3f6ea;border:2px solid var(--ok)}
+.fb.hint{background:#fff6da;border:2px solid #e0a800}
+.fb.bad{background:#fbe6e8;border:2px solid var(--no)}
+.fb h3{margin:0 0 4px;font-size:17px}
+.fb p{margin:0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:16px}
+.btn{min-height:44px;padding:8px 18px;border-radius:999px;border:0;font-weight:800;background:var(--pine);color:#fff}
+.btn.red{background:var(--red)}
+.btn.ghost{background:transparent;color:var(--deep);border:2px solid #d9d3d6}
+.btn:disabled{opacity:.4;cursor:default}
+.count{font-weight:800;color:#5b5b66}
+details{margin-top:18px;background:#ffffff10;border-radius:14px;padding:10px 14px}
+summary{cursor:pointer;font-weight:800;min-height:32px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.dots button{width:36px;height:36px;border-radius:8px;border:2px solid transparent;background:#ffffff1f;color:var(--ink);font-size:13px;font-weight:700;padding:0}
+.dots button.r{background:var(--ok)}
+.dots button.h{background:#c78f00}
+.dots button.m{background:var(--red)}
+.dots button.cur{border-color:var(--gold)}
+.legend{font-size:13px;color:var(--muted);margin-top:8px}
+.keys{font-size:13px;color:var(--muted);margin-top:10px}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:5;padding:16px}
+.modal.show{display:grid}
+.modal .box{background:#fff;color:var(--cink);border-radius:18px;max-width:440px;width:100%;padding:22px;text-align:center;border-top:10px solid var(--gold)}
+.modal h2{font:700 36px/1.05 "Mountains of Christmas",cursive;margin:0 0 8px;color:var(--deep)}
+.modal .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.empty{text-align:center;padding:30px 10px}
+/* scene animation */
+.orn{transition:r .3s,opacity .3s}
+.cat{transform-origin:320px 290px;transform-box:view-box}
+.happy .cat{animation:hop .6s ease}
+.sad .cat{animation:shake .5s ease}
+.tail{transform-origin:356px 282px;transform-box:view-box;animation:wag 2.4s ease-in-out infinite}
+.e-happy,.e-sad{display:none}
+.happy .e-open,.sad .e-open{display:none}
+.happy .e-happy{display:inline}
+.sad .e-sad{display:inline}
+.star{transition:fill .4s}
+.star.on{fill:var(--gold);filter:drop-shadow(0 0 6px #ffd76a)}
+.light{animation:blink 1.6s infinite alternate}
+.light:nth-child(2n){animation-delay:.8s}
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-22px) rotate(-4deg)}70%{transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@keyframes blink{from{opacity:.35}to{opacity:1}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+.popin{animation:pop .45s ease;transform-box:fill-box;transform-origin:center}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.happy .cat,.sad .cat,.tail,.light,.popin{animation:none}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<header>
+  <h1>Meowy Christmas Biology Review</h1>
+  <p>All 236 questions from Exams 1–4. Get one right on the first try and an ornament goes on the tree.</p>
+</header>
+
+<main class="wrap">
+  <section class="scene" id="scene" aria-label="Christmas tree and cat">
+    <div class="bubble" id="bubble" aria-live="polite">Meow! Pick an exam and let's deck the tree.</div>
+    <svg viewBox="0 0 400 320" role="img" aria-label="A Christmas tree that fills with ornaments, and a calico cat in a Santa hat">
+      <rect width="400" height="320" fill="#8e1b2b"/>
+      <g fill="#a3283a"><rect x="0" y="60" width="400" height="4"/><rect x="0" y="140" width="400" height="4"/><rect x="0" y="220" width="400" height="4"/></g>
+      <rect x="292" y="70" width="88" height="96" rx="6" fill="#16324a" stroke="#f6f1e7" stroke-width="5"/>
+      <line x1="336" y1="70" x2="336" y2="166" stroke="#f6f1e7" stroke-width="4"/><line x1="292" y1="118" x2="380" y2="118" stroke="#f6f1e7" stroke-width="4"/>
+      <g fill="#fff"><circle cx="305" cy="85" r="2"/><circle cx="352" cy="92" r="2.5"/><circle cx="318" cy="135" r="2"/><circle cx="365" cy="145" r="2"/><circle cx="345" cy="130" r="1.6"/><circle cx="310" cy="105" r="1.6"/></g>
+      <rect x="0" y="282" width="400" height="38" fill="#5b3420"/>
+      <rect x="0" y="282" width="400" height="5" fill="#40220f"/>
+      <rect x="138" y="240" width="24" height="44" fill="#6b3d1f"/>
+      <polygon points="150,130 58,244 242,244" fill="#1f6b45"/>
+      <polygon points="150,80 84,172 216,172" fill="#26804f"/>
+      <polygon points="150,42 104,112 196,112" fill="#2e9159"/>
+      <g id="lights"></g>
+      <g id="orns"></g>
+      <polygon id="star" class="star" fill="#7a6a40" points="150,20 156,34 171,35 159,44 163,58 150,50 137,58 141,44 129,35 144,34"/>
+      <g id="gifts"></g>
+      <g class="cat">
+        <path class="tail" d="M352 282 C398 284 398 230 372 222" fill="none" stroke="#e8913a" stroke-width="11" stroke-linecap="round"/>
+        <ellipse cx="320" cy="252" rx="38" ry="40" fill="#fff" stroke="#3a2a20" stroke-width="2"/>
+        <ellipse cx="306" cy="244" rx="15" ry="19" fill="#e8913a"/>
+        <ellipse cx="337" cy="266" rx="13" ry="11" fill="#2b2b2b"/>
+        <ellipse cx="306" cy="288" rx="11" ry="6" fill="#fff" stroke="#3a2a20" stroke-width="2"/>
+        <ellipse cx="334" cy="288" rx="11" ry="6" fill="#fff" stroke="#3a2a20" stroke-width="2"/>
+        <polygon points="294,186 290,154 314,174" fill="#e8913a" stroke="#3a2a20" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="346,186 350,154 326,174" fill="#2b2b2b" stroke="#3a2a20" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="320" cy="196" r="30" fill="#fff" stroke="#3a2a20" stroke-width="2"/>
+        <path d="M296 182 Q300 170 314 172 Q316 186 304 192 Z" fill="#e8913a"/>
+        <path d="M344 182 Q340 170 328 172 Q328 182 338 188 Z" fill="#2b2b2b"/>
+        <polygon points="300,172 342,172 368,136" fill="#c8263a" stroke="#7a1020" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="294" y="166" width="54" height="11" rx="5.5" fill="#fff" stroke="#ddd"/>
+        <circle cx="369" cy="136" r="7" fill="#fff" stroke="#ddd"/>
+        <g class="e-open" fill="#2a6e3f"><ellipse cx="309" cy="196" rx="4.5" ry="6.5"/><ellipse cx="331" cy="196" rx="4.5" ry="6.5"/><circle cx="310.5" cy="193.5" r="1.5" fill="#fff"/><circle cx="332.5" cy="193.5" r="1.5" fill="#fff"/></g>
+        <g class="e-happy" fill="none" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"><path d="M303 198 q6 -8 12 0"/><path d="M325 198 q6 -8 12 0"/></g>
+        <g class="e-sad" fill="none" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"><path d="M303 194 l12 4"/><path d="M337 194 l-12 4"/><path d="M305 200 q4 3 8 0"/><path d="M327 200 q4 3 8 0"/></g>
+        <polygon points="316,206 324,206 320,211" fill="#f19bb0"/>
+        <path d="M320 211 q-4 5 -8 2 M320 211 q4 5 8 2" fill="none" stroke="#3a2a20" stroke-width="1.6" stroke-linecap="round"/>
+        <g stroke="#3a2a20" stroke-width="1.2"><line x1="296" y1="206" x2="276" y2="202"/><line x1="296" y1="210" x2="276" y2="212"/><line x1="344" y1="206" x2="364" y2="202"/><line x1="344" y1="210" x2="364" y2="212"/></g>
+      </g>
+    </svg>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="stats">
+      <div><b id="sOrn">0</b><span>ornaments</span></div>
+      <div><b id="sFish">0</b><span>fish treats</span></div>
+      <div><b id="sStreak">0</b><span>purr streak</span></div>
+      <div><b id="sGift">0</b><span>presents</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="controls seg" id="decks" role="group" aria-label="Choose an exam"></div>
+    <div class="row2">
+      <select class="ctl" id="type" aria-label="Question type">
+        <option value="all">All question types</option>
+        <option value="mc">Multiple choice</option>
+        <option value="tf">True / false</option>
+        <option value="mt">Matching</option>
+      </select>
+      <button class="ctl" id="shuf" aria-pressed="false">Order: as on the exam</button>
+      <button class="ctl" id="mute" aria-pressed="false">Sound: on</button>
+      <button class="ctl" id="reset">Reset progress</button>
+    </div>
+
+    <article class="card" id="card" aria-live="polite"></article>
+
+    <details id="jump">
+      <summary>Jump to any question in this set</summary>
+      <div class="dots" id="dots"></div>
+      <div class="legend">Green: right on the first try · Gold: right after a hint · Red: missed. Gold and red ones go into the Missed pile.</div>
+    </details>
+    <p class="keys">Keyboard: press A–E or 1–5 to answer, Enter for next, left and right arrows to move between questions.</p>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h2 id="mTitle"></h2>
+    <p id="mBody"></p>
+    <div class="btns" id="mBtns"></div>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- QUESTION BANK ----------
+   mc: [number, question, [options], answer letter, hint]
+   tf: [number, statement, true/false, hint]
+   mt: [group title, [choices A-E], [[number, term, answer letter, hint], ...]]
+*/
+const EXAMS = [
+{id:1, name:"Exam 1", ch:"Chapters 1–3",
+mc:[
+[1,"Biology is best defined as the study of",["the physical and chemical properties of matter","living organisms and their interactions with one another and their environments","the structure of the Earth and its history","the application of mathematics to the natural world"],"b","Break the word apart: bio = life, -logy = study of. Which choice is about living things?"],
+[2,"A researcher examines 40 species of desert plants and finds that every one has a thick, waxy cuticle. She concludes that desert plants in general have thick cuticles. This is an example of",["inductive reasoning","a scientific law","a controlled experiment","deductive reasoning"],"a","She went from many specific observations to one general conclusion. Which kind of reasoning goes specific → general?"],
+[3,"The process of ____ helps ensure that a scientist's research is original, significant, logical, and thorough before publication.",["data collection","peer review","hypothesis testing","deductive reasoning"],"b","Before a paper is published, other experts in the same field check it."],
+[4,"A hypothesis is scientifically useful only if it",["is proposed by a credentialed scientist","can be tested and potentially falsified","predicts an outcome that has never been observed","has already been proven correct"],"b","A good hypothesis has to be something an experiment could show is wrong."],
+[5,"Which sequence represents the hierarchy of biological organization from the MOST inclusive to the LEAST complex level?",["organism, population, community, ecosystem, biosphere","biosphere, community, ecosystem, population, organism","ecosystem, biosphere, community, organism, population","biosphere, ecosystem, community, population, organism"],"d","Start with the whole living planet and shrink step by step to one individual. Does an ecosystem include a community, or the other way round?"],
+[6,"All of the populations of different species living together in a pond, together with the water, sediment, and dissolved minerals, make up a(n)",["biosphere","organ system","ecosystem","community"],"c","Living populations PLUS the nonliving parts (water, minerals) together form a ___."],
+[7,"Carl Woese used ribosomal RNA sequence data to divide the diversity of life into three",["kingdoms","clades","domains","phyla"],"c","Woese's groups rank ABOVE kingdoms: Bacteria, Archaea and Eukarya."],
+[8,"Which set lists the four most abundant elements in living organisms?",["carbon, oxygen, hydrogen, nitrogen","oxygen, silicon, aluminum, iron","carbon, sulfur, phosphorus, iron","sodium, potassium, calcium, chlorine"],"a","Remember CHON, the elements that make up most organic molecules."],
+[9,"An atom of magnesium has an atomic number of 12 and a mass number of 24. How many neutrons does it contain?",["12","6","24","36"],"a","Neutrons = mass number − atomic number."],
+[10,"Two atoms of the same element that differ in their number of neutrons are called",["ions","compounds","isotopes","molecules"],"c","Same protons, different neutrons, like carbon-12 and carbon-14."],
+[11,"The smallest unit of matter that retains all the chemical properties of an element is the",["proton","atom","molecule","electron"],"b","A molecule can contain several elements. You want the smallest piece that is still that one element."],
+[12,"According to the Bohr model, the first electron shell of an atom can hold a maximum of how many electrons?",["18","2","4","8"],"b","The innermost shell is tiny. Helium fills it completely."],
+[13,"An element in group 17 is most likely to achieve a stable valence shell by",["losing seven electrons","losing one electron","sharing four electrons","gaining one electron"],"d","Group 17 elements have 7 valence electrons. What's the quickest way to reach 8?"],
+[14,"A reaction in which reactants are converted to products and some product is converted back to reactant is best described as",["spontaneous","catalyzed","reversible","irreversible"],"c","The reaction runs in both directions."],
+[15,"Ice floats on liquid water because hydrogen bonds in ice",["increase the mass of each water molecule","hold molecules in a lattice that is less dense than liquid water","break more rapidly than in liquid water","are replaced by covalent bonds"],"b","Things float when they are less dense. What do hydrogen bonds do to the spacing of molecules in ice?"],
+[16,"Water's high specific heat capacity means that water",["resists changes in temperature","cannot dissolve ionic compounds","heats up and cools down very rapidly","evaporates at a low temperature"],"a","Specific heat = energy needed to change temperature. HIGH means it's hard to change."],
+[17,"When table salt (NaCl) is added to water, spheres of hydration form around the ions. In this mixture, water is acting as the",["solute","buffer","solvent","acid"],"c","The salt is being dissolved. What do we call the thing that does the dissolving?"],
+[18,"A water strider stands on the surface of a pond without sinking. This is possible because hydrogen bonding between water molecules produces",["a low pH","adhesion","a high heat of vaporization","surface tension resulting from cohesion"],"d","Water molecules sticking to EACH OTHER (not to other surfaces) make a skin on the surface."],
+[19,"A solution has a higher hydrogen ion concentration than a hydroxyl concentration. It has a ____ pH.",["acidic","alkaline","basic","neutral"],"a","More H+ ions means a lower pH."],
+[20,"Carbon can serve as the backbone of large biological molecules primarily because each carbon atom can form",["four covalent bonds","two covalent bonds","one hydrogen bond","four ionic bonds"],"a","Carbon has 4 valence electrons and shares them."],
+[21,"A group of atoms within a molecule that confers a consistent, specific set of properties on that molecule is called a",["valence shell","subshell","hydrocarbon ring","functional group"],"d","Think –OH, –COOH, –NH2: groups that decide how a molecule behaves."],
+[22,"During hydrolysis of a polymer,",["two monomers exchange electrons","energy is stored in a new glycosidic linkage","a water molecule is released and a new covalent bond forms","water is consumed and a covalent bond is broken"],"d","Hydro = water, lysis = split. Water is used up to split something apart."],
+[23,"Carbohydrates are represented by the general formula (CH2O)n, meaning the ratio of carbon to hydrogen to oxygen is",["1:1:2","1:2:1","2:1:1","1:1:1"],"b","Read the subscripts in CH2O: C has 1, H has 2, O has 1."],
+[24,"Glucose, galactose, and fructose all share the formula C6H12O6 but differ in structure. They are",["enantiomers of glucose","isotopes","polymers of one another","structural isomers"],"d","Same formula, different arrangement of atoms. (Glucose can't be an enantiomer of itself.)"],
+[25,"The polysaccharide that forms the hard exoskeleton of arthropods and, unlike most carbohydrates, contains nitrogen is",["chitin","amylopectin","glycogen","cellulose"],"a","Think crab shells, insect exoskeletons and fungal cell walls."],
+[26,"A triacylglycerol is formed when three ____ attach to a glycerol backbone.",["fatty acids","peptides","functional group","glycosidic linkages"],"a","Tri = three. What are the 'tails' of a fat molecule?"],
+[27,"Omega-3 and omega-6 fatty acids are described as essential fatty acids because they",["are the only fats the body can store","cannot be synthesized by the body and must come from the diet","are the main component of cell membranes","are produced only in the liver"],"b","An 'essential' nutrient is one your body can't make, so you have to eat it."],
+[28,"A phospholipid is described as amphipathic because it has",["four fused carbon rings","two hydrophobic tails and no head group","a hydrophilic head and hydrophobic tails","three fatty acids and a glycerol"],"c","Amphi = both. One part loves water and one part avoids it."],
+[29,"Cholesterol, synthesized in the liver, serves as a precursor to all of the following EXCEPT",["vitamin D","bile salts","testosterone and estradiol","glycogen"],"d","Cholesterol makes steroid-type molecules. Which choice is a sugar-storage polysaccharide instead?"],
+[30,"Which of the following is NOT part of the fundamental structure of every amino acid?",["a variable R group","a carboxyl group","a phosphate group","an amino group"],"c","Every amino acid has a central carbon with an amino group, a carboxyl group, an H and an R group. Which choice isn't on that list?"],
+[31,"The chemical nature of each of the 20 common amino acids is determined by its",["peptide bond","R group (side chain)","central α carbon","amino group"],"b","Which part is different in each of the 20 amino acids?"],
+[32,"In sickle cell anemia, the glutamic acid at position six or seven of hemoglobin is replaced by valine. This single substitution alters the protein's",["quaternary structure only","secondary structure only","primary structure only, with no effect on shape or function","primary structure, which in turn changes its overall shape and function"],"d","Swapping an amino acid changes the sequence (primary structure). Do sickle cells change shape?"],
+[33,"Which of the following are the nitrogenous bases classified as pyrimidines?",["ribose and deoxyribose","adenine and guanine","cytosine, thymine, and uracil","adenine, guanine, and cytosine"],"c","Memory trick: CUT the PY (pyrimidines are C, U and T, the single-ring bases)."],
+[34,"In double-stranded DNA, adenine forms hydrogen bonds with thymine and guanine pairs with",["cytosine","deoxyribose","uracil","adenine"],"a","Chargaff's rule: A–T and G–?"],
+[35,"An enzyme that builds more complex molecules from simpler ones is best described as",["catabolic","denatured","anabolic","hydrolytic"],"c","Ana = build up, cata = break down."]
+],
+tf:[
+[36,"Prokaryotic cells contain a membrane-bound nucleus that houses their DNA.",false,"Pro = before, karyon = nucleus. Prokaryotes came before the nucleus."],
+[37,"Water has a high heat of vaporization, meaning a large amount of energy is needed to convert liquid water to water vapor.",true,"Think about sweating: evaporating water carries away a lot of heat."],
+[38,"Benzene is an example of an aliphatic (open-chain) hydrocarbon.",false,"Benzene is a ring (aromatic), not an open chain."],
+[39,"Trans fats have a kink in the hydrocarbon chain and therefore cannot be packed tightly.",false,"Trans fats are straight like saturated fats and pack tightly. CIS double bonds make the kink."],
+[40,"Denaturation can be caused by changes in pH or temperature and results in a loss of protein function.",true,"Denatured = unfolded. A protein's shape determines its function."],
+[41,"In DNA, the base uracil is used in place of thymine.",false,"Uracil is the RNA base. Which base does DNA use?"],
+[42,"A protein made of a single polypeptide chain does not have a quaternary structure.",true,"Quaternary structure needs two or more polypeptide chains."]
+],
+mt:[
+["Scientific method",["The plant is not receiving enough light.","I move the plant to a sunny window for two weeks and record leaf color.","My houseplant's leaves have turned yellow.","If light is the problem, moving the plant to sunlight will restore its green color.","Why have my houseplant's leaves turned yellow?"],[
+[43,"Observation","c","Something you noticed with your senses, stated as a fact."],
+[44,"Question","e","Look for the one ending in a question mark."],
+[45,"Hypothesis","a","A possible explanation: a proposed answer you can test."],
+[46,"Prediction","d","Usually an 'If... then...' statement."],
+[47,"Experiment","b","What you actually DO, and the data you record."]]],
+["Property of life",["A fertilized egg divides and forms a tadpole, then an adult frog.","A toad is built of cells, tissues, organs, and organ systems.","A hummingbird consumes nectar to fuel its flight.","A Mimosa pudica plant folds its leaves when touched.","A person shivers when the air temperature drops."],[
+[48,"Order","b","Organized levels of structure."],
+[49,"Response to stimuli","d","Reacting to something from outside, like a touch."],
+[50,"Homeostasis","e","Keeping internal conditions such as body temperature steady."],
+[51,"Growth and development","a","Changing over a lifetime, from egg to adult."],
+[52,"Energy processing","c","Taking in food to power activity."]]],
+["Chemical interaction",["Electrons are shared unequally, creating partial charges","Weak attraction between a partially positive H and a partially negative atom","Electrons are shared equally between two atoms","Weak attraction between nearby molecules due to shifting electron density","One atom transfers an electron to another atom"],[
+[53,"Nonpolar covalent bond","c","Nonpolar = no charge difference, so the sharing is fair."],
+[54,"Polar covalent bond","a","Polar = poles of charge, so the sharing is lopsided."],
+[55,"Ionic bond","e","Ions form when electrons are given away, not shared."],
+[56,"Hydrogen bond","b","The name tells you which atom is involved."],
+[57,"Van der Waals interaction","d","The weakest attraction, caused by electron clouds briefly shifting."]]],
+["Type of RNA or nucleic acid component",["The pentose sugar found in RNA","Base pairs with a codon and delivers the correct amino acid","The pentose sugar found in DNA","Carries the blueprint for a protein from the nucleus to the ribosome","A catalytic component of the ribosome itself"],[
+[58,"Messenger RNA (mRNA)","d","A messenger carries a message."],
+[59,"Transfer RNA (tRNA)","b","Transfer = it brings amino acids over."],
+[60,"Ribosomal RNA (rRNA)","e","Ribosomal = part of the ribosome."],
+[61,"Deoxyribose","c","Deoxyribo- puts the D in DNA."],
+[62,"Ribose","a","Ribo- puts the R in RNA."]]]
+]},
+
+{id:2, name:"Exam 2", ch:"Chapters 4–7",
+mc:[
+[1,"A microscope's ability to show two structures that lie very close together as two separate objects is its",["contrast","resolution","staining ability","magnification"],"b","This isn't about making things bigger. It's about telling two close points apart."],
+[2,"A researcher wants a three-dimensional image of the outer surface of a pollen grain. Which instrument is the best choice?",["a scanning electron microscope","a dissecting hand lens","any microscope would work","a compound light microscope"],"a","Which microscope SCANS a surface and gives a 3-D look?"],
+[3,"All of the following are part of the cell theory EXCEPT",["all living organisms are made of cells","cells are the basic unit of life","every cell contains a membrane-bound nucleus","every cell arises from a preexisting cell"],"c","Does EVERY cell have a nucleus? Think about bacteria."],
+[4,"Which group of structures is present in every cell, whether prokaryotic or eukaryotic?",["cell wall, plasma membrane, DNA, and Golgi apparatus","plasma membrane, nucleus, cytoskeleton, and ribosomes","nucleus, mitochondria, ribosomes, and cytoplasm","plasma membrane, cytoplasm, DNA, and ribosomes"],"d","Bacteria have no nucleus, mitochondria or Golgi. Pick the list without any of those."],
+[5,"One reason prokaryotic cells remain small is that as any cell gets larger,",["its surface area and volume increase at the same rate","its surface area increases faster than its volume","its volume increases faster than its surface area","its volume decreases as surface area increases"],"c","Volume grows as a cube (×³) and surface area as a square (×²)."],
+[6,"Rough ER is coated with ribosomes on its cytoplasmic face. Its main jobs are",["digesting worn-out organelles","modifying proteins and making membrane phospholipids","building steroid hormones","storing calcium and detoxifying drugs"],"b","Ribosomes make proteins, so rough ER works on proteins. It also builds membrane lipids."],
+[7,"The endosymbiotic theory, researched extensively by Lynn Margulis, is supported by the observation that mitochondria and chloroplasts",["are surrounded by a single membrane","are found only in animal cells","can survive indefinitely outside the cell","have their own DNA and ribosomes and are similar in size to prokaryotes"],"d","Look for evidence that these organelles were once free-living bacteria."],
+[8,"Which observation offers the strongest support for the endosymbiotic origin of mitochondria and chloroplasts, an idea developed largely by Lynn Margulis?",["Both organelles carry their own DNA and ribosomes and are about the size of prokaryotes","Both organelles can be grown indefinitely outside of a cell","Both organelles are enclosed by a single membrane","Both organelles are found only in animal cells"],"a","What do these organelles have in common with bacteria?"],
+[9,"In a bacterium, the chromosome occupies a region called the",["nucleoid","nucleolus","nuclear envelope","nucleus"],"a","Bacteria have no nucleus. The region's name means 'nucleus-like'."],
+[10,"The leak-proof seals that keep material from slipping between the epithelial cells lining your intestine are",["desmosomes","tight junctions","gap junctions","plasmodesmata"],"b","Which junction seals cells together so tightly that nothing leaks between them?"],
+[11,"A red blood cell is placed in a solution and swells until it bursts. Compared with the cell's cytosol, that solution was",["saturated with solute","hypertonic","isotonic","hypotonic"],"d","Water rushed IN, so the outside had LESS solute (hypo = under)."],
+[12,"A pump that moves two different ions in opposite directions across a membrane is a",["uniporter","symporter","channel protein","antiporter"],"d","Anti = opposite directions. Sym = same direction."],
+[13,"In a phospholipid bilayer the nonpolar fatty acid tails",["point outward into the watery surroundings","carry the carbohydrates of the cell surface","point inward, away from water","form pores that let ions through"],"c","The tails are hydrophobic. Where do they hide?"],
+[14,"A membrane protein that crosses the entire bilayer and has both hydrophobic and hydrophilic regions is called a(n)",["cytoskeletal fiber","integral protein","glycolipid","peripheral protein"],"b","It's built right into (integrated into) the membrane, not just sitting on the edge."],
+[15,"Short carbohydrate chains attached to membrane proteins form glycoproteins, which are found",["only on the cytoplasmic surface","buried in the hydrophobic core","in equal numbers on both surfaces","on the outer surface of the plasma membrane"],"d","Glycoproteins act like ID tags that OTHER cells need to see."],
+[16,"Which change would make a plasma membrane MORE rigid?",["adding more unsaturated fatty acid tails","raising the temperature","adding more saturated fatty acid tails","shortening the fatty acid tails"],"c","Straight tails pack tightly. Which kind of fatty acid has no kinks?"],
+[17,"A macrophage surrounds a whole bacterium with its membrane and takes it in. This process is",["receptor-mediated endocytosis","pinocytosis","phagocytosis","exocytosis"],"c","Phago = eating, pino = drinking. Swallowing a whole bacterium is 'cell eating'."],
+[18,"A carrier protein binds one substance, changes shape, and releases it on the other side of the membrane. Unlike a channel protein, a carrier protein is",["specific for a single substance","always controlled by an electrical signal","powered directly by ATP","able to move only water"],"a","A carrier grips its passenger the way an enzyme grips its substrate. Is that general or picky?"],
+[19,"A plant cell is moved into a hypertonic solution. It loses turgor pressure and its plasma membrane pulls away from the cell wall, a condition called",["exocytosis","osmolarity","an electrochemical gradient","plasmolysis"],"d","The membrane pulling away from the cell wall has its own name ending in -lysis."],
+[20,"A series of enzyme-catalyzed reactions that converts a starting substrate into a final product is called a",["concentration gradient","feedback loop","metabolic pathway","redox reaction"],"c","A series of steps from start to finish is a ___ pathway."],
+[21,"The breakdown of glucose during cellular respiration releases energy to the cell. This pathway is",["anabolic and exergonic","catabolic and exergonic","catabolic and endergonic","anabolic and endergonic"],"b","Breaking down = cata-. Releasing energy = ex- (exit)."],
+[22,"An enzyme speeds up a reaction because it",["is used up as the reaction proceeds","lowers the activation energy the reaction must overcome","makes the free energy of the products higher","supplies heat to the reactants"],"b","Enzymes lower the 'hill' a reaction has to climb to get started."],
+[23,"Adenosine triphosphate consists of the base adenine, the five-carbon sugar ribose, and",["one phosphate group","four phosphate groups","three phosphate groups","two phosphate groups"],"c","Read the name: adenosine TRI-phosphate."],
+[24,"Which state of matter has the highest entropy?",["solid","all are equal","gas","liquid"],"c","Entropy = disorder. In which state do molecules move most freely?"],
+[25,"The first law of thermodynamics tells us that the total energy of the universe",["falls steadily as reactions occur","stays constant, though energy changes form","is eventually converted completely into work","climbs steadily as stars burn"],"b","Energy is never created or destroyed."],
+[26,"The small shift in the shape of an enzyme's active site when a substrate binds, which improves catalysis, is called",["induced fit","denaturation","feedback inhibition","allosteric activation"],"a","The substrate makes (induces) the enzyme adjust for a better fit."],
+[27,"Which of the following is a cofactor rather than a coenzyme?",["the zinc ion required by DNA polymerase","a vitamin-derived organic helper molecule","NAD+","ATP"],"a","Cofactors are INORGANIC, like metal ions. Coenzymes are organic, like NAD+ and vitamins."],
+[28,"In a redox reaction, the molecule that donates electrons is the",["oxidizing agent","substrate","final electron acceptor","reducing agent"],"d","OIL RIG: the donor loses electrons (is oxidized) and in doing so REDUCES the other molecule."],
+[29,"When NAD+ picks up electrons during cellular respiration and becomes NADH, NAD+ has acted as",["the final electron acceptor of the chain","an electron acceptor and has been reduced","an enzyme","an electron donor and has been oxidized"],"b","OIL RIG: Reduction Is Gain of electrons."],
+[30,"The NET yield of glycolysis per molecule of glucose is",["4 ATP and 2 NADH","36 ATP and 10 NADH","2 ATP and 4 NADH","2 ATP and 2 NADH"],"d","Glycolysis makes 4 ATP but spends 2 to get started. It also makes 2 NADH."],
+[31,"In the first half of glycolysis, glucose is phosphorylated twice and then split into two three-carbon molecules called",["glyceraldehyde 3-phosphate","citrate","acetyl CoA","pyruvate"],"a","The three-carbon sugar phosphate abbreviated G3P."],
+[32,"As each pyruvate is converted to acetyl CoA inside the mitochondrion, the cell releases",["one molecule of ATP","one molecule of CO2","one molecule of water","one molecule of O2"],"b","Pyruvate has 3 carbons and the acetyl group has 2. The lost carbon leaves as a gas you breathe out."],
+[33,"The citric acid cycle begins when the acetyl group of acetyl CoA is joined to oxaloacetate, forming",["citrate","succinate","pyruvate","malate"],"a","The cycle is named after the first molecule it makes."],
+[34,"As electrons move down the electron transport chain, the energy released is used to",["reduce NAD+ back to NADH","build ATP directly at each complex","pump protons from the matrix into the intermembrane space","split water into oxygen and hydrogen"],"c","The chain builds a gradient that ATP synthase uses later."],
+[35,"For a muscle cell working with little oxygen, the essential value of fermentation is that it",["regenerates NAD+ so that glycolysis can keep running","converts pyruvate into acetyl CoA","builds a proton gradient across the membrane","produces large amounts of ATP directly"],"a","Without oxygen, glycolysis stalls when it runs out of one electron carrier. Fermentation recycles it."]
+],
+tf:[
+[36,"The membrane of the endoplasmic reticulum is continuous with the nuclear envelope.",true,"Both belong to the endomembrane system, and they connect."],
+[37,"Centrioles and lysosomes are found in plant cells but not in animal cells.",false,"Plant cells generally LACK centrioles, and lysosomes are typical of animal cells."],
+[38,"Ions and large polar molecules cross the hydrophobic interior of the bilayer easily, without help from membrane proteins.",false,"The oily core blocks charged and large polar molecules. They need channels or carriers."],
+[39,"In an isotonic solution there is no net movement of water into or out of an animal cell.",true,"Iso = equal. Water still moves, but equally in both directions."],
+[40,"An exergonic reaction has a positive delta G.",false,"Exergonic reactions release energy, so ΔG is negative."],
+[41,"Carbon dioxide is one of the direct products of glycolysis.",false,"Glycolysis releases no CO2. That happens later, in pyruvate oxidation and the citric acid cycle."],
+[42,"Oxygen is the final electron acceptor at the end of the electron transport chain.",true,"At the end of the chain, something picks up the electrons and becomes water."]
+],
+mt:[
+["Organelle function",["Converts energy stored in macromolecules into ATP","Large plant compartment that regulates water balance and cell expansion","Houses the cell's DNA and keeps transcription separate from translation","Breaks down fatty acids and amino acids and can detoxify poisons","Region where ribosomal subunits are assembled"],[
+[43,"Nucleus","c","Where the DNA is kept."],
+[44,"Nucleolus","e","A spot inside the nucleus that builds ribosome parts."],
+[45,"Mitochondrion","a","The powerhouse of the cell."],
+[46,"Peroxisome","d","Breaks things down and detoxifies, using hydrogen peroxide."],
+[47,"Central vacuole","b","Only in plants. It holds water and keeps the cell firm."]]],
+["Membrane transport",["A pump spends ATP directly to move a substance against its gradient","Solute moves down its gradient straight through the bilayer, without protein","A gradient built by another pump drives a second substance uphill","Solute moves down its gradient through a channel or carrier protein","Water crosses the membrane toward the more concentrated solute"],[
+[48,"Simple diffusion","b","Simple: no help needed."],
+[49,"Facilitated diffusion","d","Facilitated = helped by a protein."],
+[50,"Osmosis","e","Osmosis is only about water."],
+[51,"Primary active transport","a","Uses ATP directly."],
+[52,"Secondary active transport","c","Uses energy second-hand, from a gradient made by another pump."]]],
+["Enzyme regulation",["Inhibitor binds elsewhere and lowers the maximum reaction rate","Binding at a regulatory site reshapes the active site to favor the substrate","Inhibitor resembles the substrate and occupies the active site","The end product of a pathway shuts down an earlier enzyme in that pathway","Binding at a regulatory site reshapes the active site and blocks the substrate"],[
+[53,"Competitive inhibition","c","It competes for the same spot as the substrate."],
+[54,"Noncompetitive inhibition","a","It doesn't compete for the active site. It binds somewhere else."],
+[55,"Allosteric inhibition","e","Regulatory site + blocking."],
+[56,"Allosteric activation","b","Regulatory site + helping."],
+[57,"Feedback inhibition","d","The final product 'feeds back' to turn off the start."]]],
+["Stages of cellular respiration",["ATP synthase in the inner membrane; protons flow down their gradient","Mitochondrial matrix; yields acetyl CoA, NADH, and CO2","Inner mitochondrial membrane; passes electrons to oxygen","Cytoplasm; splits glucose into two pyruvate","Mitochondrial matrix; releases CO2 and loads NADH and FADH2"],[
+[58,"Glycolysis","d","Glyco = sugar, lysis = split."],
+[59,"Oxidation of pyruvate","b","Its product is acetyl CoA."],
+[60,"Citric acid cycle","e","It's the stage that also makes FADH2."],
+[61,"Electron transport chain","c","A chain that hands electrons down to the final acceptor."],
+[62,"Chemiosmosis","a","Protons flowing through ATP synthase."]]]
+]},
+
+{id:3, name:"Exam 3", ch:"Chapters 8, 10, 11, 12",
+mc:[
+[1,"Thermophilic bacteria that build their own food using energy harvested from inorganic compounds rather than from light are",["chemoautotrophs","decomposers","photoautotrophs","heterotrophs"],"a","Chemo = chemicals, auto = self-feeding."],
+[2,"The light-dependent reactions supply the Calvin cycle with",["glucose and oxygen","carbon dioxide and water","ATP and NADPH","ATP and NADH"],"c","One is the energy molecule. The plant electron carrier has an extra P (for photosynthesis)."],
+[3,"An electron excited by light leaves the reaction center of photosystem II. The electron that replaces it comes from",["the breakdown of a glucose molecule","carbon dioxide taken in through the stomata","NADPH returning from the stroma","the splitting of a water molecule, which releases oxygen"],"d","Where does the oxygen that plants release come from?"],
+[4,"In the thylakoid membrane, protons accumulate in the lumen as electrons move down the chain. ATP is then made when those protons",["flow back into the stroma through ATP synthase","are released from chlorophyll a","bond to carbon dioxide in the stroma","are pumped back into the lumen by rubisco"],"a","Protons flow DOWN their gradient through the enzyme that makes ATP."],
+[5,"Within the visible range of about 400 to 700 nm, violet light has the shortest wavelength. Compared with red light, violet light therefore carries",["the same energy per photon","no usable energy for plants","less energy per photon","more energy per photon"],"d","Shorter wavelength = more energy."],
+[6,"During carbon fixation, rubisco attaches CO2 to the five-carbon molecule RuBP. The unstable six-carbon product immediately breaks into two molecules of",["G3P","NADPH","3-PGA","glucose"],"c","Six carbons split in two gives two 3-carbon molecules: 3-phosphoglycerate."],
+[7,"How many turns of the Calvin cycle are required to produce one molecule of G3P?",["three","one","six","two"],"a","Each turn fixes ONE CO2, and G3P has THREE carbons."],
+[8,"On a hot, dry day a plant closes its stomata and oxygen builds up inside the leaf. Rubisco then begins to act as an oxygenase, starting photorespiration, which",["produces more sugar than the Calvin cycle does","yields no sugar","generates extra NADPH for the stroma","fixes nitrogen instead of carbon"],"b","Photorespiration is wasteful. Does it make anything useful?"],
+[9,"A nucleosome consists of DNA wrapped around a core of how many histone proteins?",["8","6","4","10"],"a","The histone core is an octamer. Octo = eight."],
+[10,"A matched pair of chromosomes carrying the same genes, one inherited from each parent, are called",["sister chromatids","heterologous chromosomes","recombinant chromosomes","homologous chromosomes"],"d","Homo = same: same genes in the same places."],
+[11,"Human somatic cells carry two matched sets of chromosomes, which makes them",["haploid (1n)","triploid (3n)","diploid (2n)","aneuploid"],"c","Di = two sets."],
+[12,"During which phase of interphase is the DNA copied?",["M phase","G1 phase","G2 phase","S phase"],"d","S stands for Synthesis (of DNA)."],
+[13,"In addition to cell size and nutrient reserves, the G1 checkpoint evaluates",["whether cytokinesis is complete","whether the nuclear envelope has re-formed","whether every chromatid is attached to the spindle","whether the DNA is damaged"],"d","Before copying DNA in S phase, the cell checks whether that DNA is in good shape."],
+[14,"The M checkpoint, also called the spindle checkpoint, holds the cell near the end of metaphase until",["all of the DNA has been replicated","all sister chromatids are correctly attached to spindle microtubules","growth factors are detected outside the cell","the chromosomes have fully decondensed"],"b","It's called the SPINDLE checkpoint for a reason."],
+[15,"Cyclins and cyclin-dependent kinases (Cdks) are best described as",["structural proteins of the mitotic spindle","positive regulators that drive the cell into the next stage","negative regulators that halt the cell cycle","enzymes that package DNA around histones"],"b","Cyclins and Cdks push the cell forward through the cycle. They're regulators, not building blocks."],
+[16,"A proto-oncogene codes for a positive regulator of the cell cycle. When such a gene mutates so that it drives division without restraint, it is called",["an oncogene","a checkpoint gene","a cyclin gene","a tumor suppressor gene"],"a","Drop the 'proto-'. Onco = tumor."],
+[17,"A dividing cell builds a cell plate instead of pinching in with a cleavage furrow. This cell is most likely",["a bacterium","a fungal cell","an animal cell","a plant cell"],"d","Cells with a rigid cell wall can't pinch in, so they build a new wall down the middle."],
+[18,"Which statement correctly contrasts anaphase I with anaphase II?",["Both stages separate sister chromatids","Anaphase I separates homologous chromosomes; anaphase II separates sister chromatids","Both stages separate homologous chromosomes","Anaphase I separates sister chromatids; anaphase II separates homologous chromosomes"],"b","Meiosis I splits up the homolog pairs. Meiosis II works like mitosis."],
+[19,"A diploid cell containing 12 chromosomes completes meiosis. Each resulting gamete contains how many chromosomes?",["6","24","3","12"],"a","Meiosis cuts the chromosome number in half."],
+[20,"Independent assortment adds genetic variation to gametes because",["the chromosomes are replicated twice before division","each maternal and paternal homolog pair lines up at random at the metaphase I plate","sister chromatids exchange segments during prophase II","gametes fuse at random during fertilization"],"b","It's about how the pairs line up, at random, in metaphase I."],
+[21,"At the end of telophase I and cytokinesis, each daughter cell is",["diploid, with sister chromatids still attached","haploid, with sister chromatids still attached","haploid, with unreplicated chromosomes","diploid, with unreplicated chromosomes"],"b","Homologs have separated (so one set), but sister chromatids don't split until meiosis II."],
+[22,"Besides crossing over and independent assortment, what third process adds genetic variation to sexually reproducing populations?",["binary fission of germ cells","cytokinesis at the end of telophase II","random fertilization of one egg by one sperm","copying of the DNA during S phase"],"c","Which egg meets which sperm is a matter of chance."],
+[23,"Most animals follow which life-cycle strategy?",["diploid-dominant","asexual only","alternation of generations","haploid-dominant"],"a","You are an animal. Is most of your life spent diploid or haploid?"],
+[24,"In plants, which stage is multicellular, haploid, and produces gametes by mitosis?",["the sporophyte","the gametophyte","the spore","the zygote"],"b","The gamete-producing plant is the ___-phyte."],
+[25,"In the haploid-dominant life cycle of most fungi and algae, meiosis occurs in",["the gametes, just before fertilization","a multicellular diploid stage called the sporophyte","the diploid zygote, restoring the haploid state","the haploid body cells, which then fuse"],"c","In these organisms the only diploid cell is the zygote, so meiosis has to happen there."],
+[26,"Mendel chose pea varieties that were true breeding, meaning that",["the offspring are intermediate between the parents","each plant carries two different alleles for every trait","parents with a given trait always produce offspring with that trait","the plants can be crossed only by hand"],"c","True-breeding plants 'breed true': the trait always shows up again."],
+[27,"Mendel crossed true-breeding violet-flowered peas with true-breeding white-flowered peas. The entire F1 generation was violet, which told him that",["the violet allele is dominant to the white allele","flower color is a sex-linked trait","the two alleles blended in the offspring","the white allele was lost from the F1 plants"],"a","The trait that shows up in every F1 plant is the ___ one."],
+[28,"Mendel's law of segregation states that the two alleles an individual carries for a trait",["always travel into the gamete together","are both expressed equally in the phenotype","blend together before they reach the gametes","separate during gamete formation, so each gamete receives only one"],"d","Segregate = separate."],
+[29,"A plant showing the dominant phenotype is crossed with a homozygous recessive plant, and the offspring appear in roughly a 1:1 ratio of dominant to recessive. The tested plant was",["homozygous recessive","homozygous dominant","heterozygous","true breeding"],"c","Recessive offspring showed up, so the tested plant must have been hiding a recessive allele."],
+[30,"A cross between two heterozygotes (Pp x Pp) is expected to produce which genotypic ratio?",["1:1","1:2:1","3:1","9:3:3:1"],"b","Draw the Punnett square: PP, Pp, Pp, pp. It's asking for GENOTYPES, not phenotypes."],
+[31,"In a Pp x Pp cross, white flowers (pp) appear one quarter of the time. What is the probability that the first two offspring are both white?",["1/4","1/2","1/8","1/16"],"d","Product rule: multiply the chances. 1/4 × 1/4."],
+[32,"Two plants heterozygous for both seed shape and seed color (YyRr x YyRr) are crossed. The expected F2 phenotypic ratio is",["9:3:3:1","1:1:1:1","1:2:1","3:1"],"a","The classic dihybrid ratio adds up to 16."],
+[33,"A person who inherits one IA allele and one IB allele has type AB blood, because both antigens appear on the red blood cells. This pattern is called",["incomplete dominance","codominance","complete dominance","epistasis"],"b","Co = together. Both alleles show fully, with no blending."],
+[34,"A woman who carries a recessive X-linked disorder has children with an unaffected man. What is the chance that any given son will be affected?",["25 percent","100 percent","50 percent","0 percent"],"c","Sons get their X from mom, and she has one normal X and one affected X."],
+[35,"A pea plant with the genotype Pp is best described as",["true breeding","homozygous dominant","heterozygous","homozygous recessive"],"c","Hetero = different. The two alleles are different."]
+],
+tf:[
+[36,"The Calvin cycle is light independent, so it can keep running indefinitely in the dark without any products of the light reactions.",false,"The Calvin cycle needs the ATP and NADPH that the light reactions make."],
+[37,"Photosystem II acts before photosystem I in the light reactions, even though its name suggests otherwise.",true,"PSII was discovered second but acts first."],
+[38,"Interphase is a resting stage during which the cell is biochemically inactive.",false,"Interphase is busy: the cell grows, copies its DNA and gets ready to divide."],
+[39,"A cell whose tumor suppressor protein no longer works is less able to stop the cell cycle when something goes wrong.",true,"Tumor suppressors are the brakes. What happens when the brakes fail?"],
+[40,"The chromosomes are replicated a second time between meiosis I and meiosis II.",false,"There is no S phase between meiosis I and II."],
+[41,"Mendel's monohybrid results led him to conclude that inheritance is particulate rather than blending.",true,"White flowers came back in F2, so the 'factors' never blended away."],
+[42,"Crossing over during meiosis can separate two genes that are located on the same chromosome.",true,"Crossing over swaps segments between homologs, which can split up linked genes."]
+],
+mt:[
+["Chloroplast structure",["Flattened membrane sac that houses the light-dependent reactions","The space inside a single thylakoid","The double membrane that encloses the whole organelle","A stack of thylakoids","Fluid-filled space around the thylakoids where the Calvin cycle runs"],[
+[43,"Outer and inner membranes","c","The organelle's outer boundary."],
+[44,"Stroma","e","The fluid where the Calvin cycle runs."],
+[45,"Thylakoid","a","Where the light reactions happen."],
+[46,"Granum","d","Grana look like stacks of coins."],
+[47,"Lumen","b","The inside of a thylakoid."]]],
+["Stages of mitosis",["Cohesin breaks down and sister chromatids move to opposite poles","Nuclear envelope breaks down, nucleolus disappears, chromosomes condense","Chromosomes reach the poles and begin to decondense; spindle breaks down","Kinetochores form and attach the chromatids to spindle microtubules","Chromosomes line up along the metaphase plate"],[
+[48,"Prophase","b","Pro = first. The chromosomes become visible."],
+[49,"Prometaphase","d","The spindle grabs the chromosomes."],
+[50,"Metaphase","e","M for middle."],
+[51,"Anaphase","a","A for apart."],
+[52,"Telophase","c","Telo = end. It's prophase in reverse."]]],
+["How mitosis and meiosis differ",["Happens in meiosis I only, never in mitosis","Two cells, diploid and identical to the parent cell","Mitosis divides once; meiosis divides twice","Four cells, haploid and each genetically unique","Happens in prophase I of meiosis, not in mitosis"],[
+[53,"Number of divisions","c","Count the divisions."],
+[54,"Pairing of homologs","a","Homologs pair up (synapsis) in meiosis I only."],
+[55,"Crossing over","e","It happens while homologs are paired, in prophase I."],
+[56,"Daughter cells of mitosis","b","Mitosis makes identical copies."],
+[57,"Daughter cells of meiosis","d","Meiosis makes gametes."]]],
+["Inheritance patterns",["A pigment gene at one locus masks the coat color gene at another locus","Four alleles of the rabbit coat color gene form a dominance series","Manx cats are always heterozygous because the homozygote dies","Red and white snapdragons produce pink heterozygotes","The Drosophila eye color gene sits on the X chromosome"],[
+[58,"Incomplete dominance","d","A blend in between the parents."],
+[59,"Multiple alleles","b","More than two alleles."],
+[60,"Sex linkage","e","On a sex chromosome."],
+[61,"Lethal allele","c","One genotype doesn't survive. (A cat example, fittingly.)"],
+[62,"Epistasis","a","Epi = upon. One gene sits on top of, and hides, another."]]]
+]},
+
+{id:4, name:"Exam 4", ch:"Chapters 13 and 15",
+mc:[
+[1,"Modern genetics is generally considered to have begun with",["the rediscovery of Mendel's work in 1900","Sturtevant's first linkage map in 1913","the Human Genome Project","Mendel's original publication in 1865"],"a","Mendel's paper was ignored for about 35 years. Genetics took off when scientists found it again."],
+[2,"The Chromosomal Theory of Inheritance, developed by Sutton and Boveri, states that",["each gene sits on a chromosome of its own","genes are made of protein","traits blend together in the offspring","chromosomes carry the units of heredity"],"d","The theory ties Mendel's 'factors' to chromosomes."],
+[3,"T. H. Morgan showed that the white-eye allele in Drosophila is inherited along with sex. This was the first solid evidence that",["genes are located on chromosomes","eye color is controlled by many genes at once","chromosomes can be sorted by size","nondisjunction is what causes aneuploidy"],"a","The trait followed the X chromosome. What does that say about where genes live?"],
+[4,"Compared with two genes that sit close together on the same chromosome, two genes that sit far apart show",["complete linkage with no recombination","identical phenotypes in all offspring","a higher recombination frequency","no recognizable inheritance pattern"],"c","More distance between genes means more room for a crossover to happen between them."],
+[5,"Two genes show a recombination frequency of 50 percent. This tells you that the genes",["cannot be mapped because the value is impossible","behave as though they are unlinked","must be on the same chromosome","are perfectly linked"],"b","50% is the most you can get, the same as independent assortment."],
+[6,"A test cross gives these recombination frequencies: A-B is 12 percent, B-C is 7 percent, and A-C is 19 percent. What is the correct gene order?",["A B C, with B in the middle","A C B, with C in the middle","the order cannot be determined from these numbers","B A C, with A in the middle"],"a","The two shorter distances add up to the longest one: 12 + 7 = 19. Which gene is between the other two?"],
+[7,"Offspring that carry a new combination of alleles, produced by crossing over, are called",["parental types","polyploid types","recombinant types","aneuploid types"],"c","New combination = 're-combined'."],
+[8,"Nondisjunction occurs when",["homologous chromosomes or sister chromatids fail to separate in meiosis","an entire extra set of chromosomes is gained","two nonhomologous chromosomes trade segments","a segment of a chromosome is reversed in orientation"],"a","Dis-junction means separating. NON-disjunction means failing to separate."],
+[9,"Nondisjunction happens during meiosis II in one of the two cells. Of the four resulting gametes, how many are normal?",["none of the four","all four","one of the four","two of the four"],"d","Meiosis I went fine, so only ONE of the two meiosis II cells makes abnormal gametes."],
+[10,"Trisomy 21 arises from nondisjunction and produces a cell carrying how many copies of chromosome 21?",["three","one","four","two"],"a","Tri = three."],
+[11,"An organism carrying one or more extra complete sets of chromosomes is described as",["trisomic","monosomic","polyploid","aneuploid"],"c","Poly = many WHOLE sets, not just one extra chromosome."],
+[12,"The tortoiseshell or calico coat pattern in female cats results from",["a lethal allele carried on the Y chromosome","polyploidy in the skin cells","a reciprocal translocation","random inactivation of one of the two X chromosomes"],"d","That's why calico cats (like this one!) are almost always female. One X gets switched off in each cell."],
+[13,"A person with cri-du-chat syndrome still has 46 chromosomes, because the disorder is caused by",["an extra copy of chromosome 5","nondisjunction during meiosis I","an extra complete set of chromosomes","the loss of a segment from one chromosome"],"d","The NUMBER is normal, so it must be a change in a chromosome's STRUCTURE."],
+[14,"In a karyotype, chromosomes are matched into homologous pairs on the basis of size, centromere position, and",["banding pattern","the number of genes present","recombination frequency","the stain color used"],"a","Stained chromosomes show light and dark stripes."],
+[15,"Retroviruses are an exception to the central dogma because the enzyme reverse transcriptase",["builds protein directly from DNA","splices introns out of pre-mRNA","builds DNA from an RNA template","copies protein back into RNA"],"c","'Reverse' transcription goes the backwards way: RNA → DNA."],
+[16,"A group of three nucleotides in mRNA that specifies one amino acid is called a",["promoter","anticodon","codon","intron"],"c","Codons are on mRNA. Anticodons are on tRNA."],
+[17,"Of the 64 possible codons, how many specify an amino acid?",["64","61","3","20"],"b","Take away the 3 stop codons."],
+[18,"Deleting two nucleotides from the middle of a coding sequence is likely to produce",["a single amino acid substitution","a frameshift that garbles the rest of the message","a silent change with no effect on the protein","a longer but fully functional protein"],"b","Codons are read in threes. Removing 2 bases shifts every codon after it."],
+[19,"During elongation, RNA polymerase reads the DNA template 3' to 5' and builds the new RNA strand",["5' to 3'","in both directions at once","3' to 5'","from the middle outward"],"a","New nucleic acid strands always grow by adding to their 3' end, running opposite to the template."],
+[20,"In eukaryotes, which RNA polymerase transcribes protein-coding genes?",["RNA polymerase IV","RNA polymerase II","RNA polymerase III","RNA polymerase I"],"b","It's the same polymerase named in the next question."],
+[21,"Before RNA polymerase II can bind a eukaryotic promoter and form the transcription initiation complex, the promoter must first be recognized by",["the sigma subunit","the spliceosome","the rho protein","transcription factors"],"d","Sigma and rho are BACTERIAL proteins. Eukaryotes use transcription ___."],
+[22,"Which of the following is NOT part of eukaryotic mRNA processing?",["addition of a 5' methylguanosine cap","removal of introns","addition of a 3' poly-A tail","attachment of the anticodon"],"d","Anticodons belong to tRNA, not mRNA."],
+[23,"Introns are best described as",["the coding segments that remain in the finished mRNA","non-coding segments that are cut out before the mRNA leaves the nucleus","the start and stop codons of a gene","the complexes that carry out splicing"],"b","INtrons get IN the way and are cut out. EXons are EXpressed."],
+[24,"Pre-mRNA splicing is carried out by protein-and-RNA complexes called",["polymerases","nucleosomes","spliceosomes","ribosomes"],"c","The name has 'splice' in it."],
+[25,"The three-base sequence on a tRNA that pairs with a codon on the mRNA is the",["signal sequence","anticodon","promoter","start codon"],"b","Anti = opposite. It pairs up with the codon."],
+[26,"Forming a peptide bond between two amino acids releases",["one molecule of carbon dioxide","a methyl group","a phosphate group","one molecule of water"],"d","Joining monomers is dehydration synthesis. Dehydration means losing ___."],
+[27,"A charged tRNA carrying its amino acid first enters which site of the ribosome?",["the exit tunnel","the P site","the A site","the E site"],"c","The sites in order are A, P, E. A is for Arrival."],
+[28,"No tRNA can read a stop codon. Translation ends instead when",["the poly-A tail is reached","a release factor enters the A site","the spliceosome removes the last intron","the sigma subunit dissociates"],"b","A protein that RELEASES the finished chain moves into the stop codon's spot."]
+],
+tf:[
+[29,"Mendel's laws came from statistical results counted over thousands of crosses rather than from directly observing chromosomes.",true,"Mendel counted thousands of pea plants and did math. He never looked at chromosomes."],
+[30,"A human male karyotype shows two X chromosomes.",false,"Human males are XY."],
+[31,"The chance of a fetus having trisomy 21 increases sharply with maternal age.",true,"Nondisjunction in egg cells becomes more common as the mother gets older."],
+[32,"Because the genetic code is degenerate, a change in a single nucleotide always changes the amino acid that is produced.",false,"Degenerate means several codons code for the SAME amino acid, so some changes are silent."],
+[33,"The promoter is located downstream of the transcription start site.",false,"Transcription starts at the promoter, so it must sit BEFORE (upstream of) the gene."],
+[34,"In prokaryotes, a ribosome can begin translating an mRNA while that mRNA is still being transcribed.",true,"Prokaryotes have no nucleus, so transcription and translation happen in the same space at the same time."],
+[35,"Peptide bonds are formed by the ribosome's own RNA, which makes the ribosome a ribozyme.",true,"Ribozyme = RNA enzyme. The ribosome's rRNA, not its proteins, makes the peptide bond."]
+],
+mt:[
+["Changes in chromosome structure",["A reversed segment that includes the centromere","Two nonhomologous chromosomes trade segments","A segment of a chromosome is lost","A reversed segment within one arm, not including the centromere","A segment of a chromosome is repeated"],[
+[36,"Deletion","c","Deleted = lost."],
+[37,"Duplication","e","Duplicated = repeated."],
+[38,"Pericentric inversion","a","Peri = around. The flip goes around the centromere."],
+[39,"Paracentric inversion","d","Para = beside. The flip stays beside the centromere, in one arm."],
+[40,"Reciprocal translocation","b","Reciprocal = a two-way exchange."]]],
+["Stages of transcription",["A protein catches the transcript and pulls it free","RNA polymerase binds the promoter and transcription begins","The transcript folds into a hairpin and falls off on its own","The polymerase tracks along the template, adding complementary bases","The finished RNA strand is released from the polymerase"],[
+[41,"Initiation","b","Initiate = begin."],
+[42,"Elongation","d","Elongate = make longer."],
+[43,"Termination","e","Terminate = end."],
+[44,"Rho-dependent stop","a","It DEPENDS on a protein (rho) to pull the RNA off."],
+[45,"Rho-independent stop","c","No protein needed. The RNA's own shape does the job."]]],
+["Parts of the translation machinery",["N-terminal tag that sends a growing protein to the ER","Joins the complex and catalyzes each peptide bond","Attaches the correct amino acid to each tRNA","Binds the mRNA first, at the start of translation","Marks where the reading frame begins and codes for methionine"],[
+[46,"Small ribosomal subunit","d","The small subunit grabs the mRNA first. The big one joins later."],
+[47,"Large ribosomal subunit","b","It joins second and makes the peptide bonds."],
+[48,"Start codon AUG","e","START tells the ribosome where to begin reading."],
+[49,"tRNA synthetase","c","A synthetase 'loads' each tRNA with its amino acid."],
+[50,"Signal sequence","a","A signal that sends the protein somewhere, like a shipping label."]]]
+]}
+];
+
+/* ---------- build flat list ---------- */
+const L = "abcde";
+const ALL = [];
+for (const ex of EXAMS) {
+  for (const [n,q,o,a,h] of ex.mc) ALL.push({k:`e${ex.id}-${n}`,ex:ex.id,n,t:"mc",q,o,a:L.indexOf(a),h});
+  for (const [n,q,a,h] of ex.tf) ALL.push({k:`e${ex.id}-${n}`,ex:ex.id,n,t:"tf",q,o:["True","False"],a:a?0:1,h});
+  for (const [g,ch,items] of ex.mt) for (const [n,term,a,h] of items) ALL.push({k:`e${ex.id}-${n}`,ex:ex.id,n,t:"mt",g,term,o:ch,a:L.indexOf(a),h});
+}
+ALL.sort((x,y)=>x.ex-y.ex||x.n-y.n);
+const TNAME = {mc:"Multiple choice",tf:"True / false",mt:"Matching"};
+
+/* ---------- saved progress ---------- */
+const KEY = "meowy-bio-review-v1";
+let S = {st:{},fish:0,best:0,gifts:0,mute:false};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+
+/* ---------- state ---------- */
+let deck = "1", type = "all", shuffled = false, order = [], i = 0, tries = 0, done = false, streak = 0;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const missed = q => S.st[q.k] === "h" || S.st[q.k] === "m";
+
+const PRAISE = ["Purr-fect!","Meowy Christmas, that's right!","You're the cat's pajamas!","Fur-tastic!","Pawsitively correct!","Claws for celebration!","Sleigh-ing it!","Meow-velous!","That's tree-mendous!","Hap-purr holidays, you got it!"];
+const OOPS = ["Hiss... not quite. Check the hint!","Uh-oh, I knocked an ornament off. Try again!","Me-OW. Peek at the hint and try again.","Not that one! Read the hint.","Cat-astrophe! Here's a hint."];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+/* ---------- deck buttons ---------- */
+const DECKS = [["1","Exam 1"],["2","Exam 2"],["3","Exam 3"],["4","Exam 4"],["all","All exams"],["missed","Missed pile"]];
+function drawDecks(){
+  const nm = ALL.filter(missed).length;
+  $("decks").innerHTML = DECKS.map(([v,l]) => `<button data-d="${v}" aria-pressed="${v===deck}">${l}${v==="missed"?` (${nm})`:""}</button>`).join("");
+}
+
+function build(keepKey){
+  let list = ALL.filter(q => (deck==="all"||deck==="missed"||String(q.ex)===deck) && (type==="all"||q.t===type));
+  if (deck==="missed") list = list.filter(missed);
+  if (shuffled) { list = list.slice(); for (let j=list.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[list[j],list[r]]=[list[r],list[j]];} }
+  order = list;
+  i = 0;
+  if (keepKey) { const f = order.findIndex(q=>q.k===keepKey); if (f>=0) i=f; }
+  fresh(); drawDecks(); render(); scene();
+}
+function fresh(){ tries = 0; done = false; }
+
+/* ---------- render question ---------- */
+function render(){
+  const c = $("card");
+  if (!order.length) {
+    c.innerHTML = `<div class="empty"><h2 style="margin:0 0 6px">${deck==="missed"?"Your Missed pile is empty!":"No questions here."}</h2><p>${deck==="missed"?"Every question you've tried, you got right on the first try. Purr-fect!":"Try another question type."}</p></div>`;
+    drawDots(); return;
+  }
+  const q = order[i];
+  const ex = EXAMS[q.ex-1];
+  let head;
+  if (q.t==="mt") head = `<p class="group">${esc(q.g)}</p><p class="q">Which description matches <em>${esc(q.term)}</em>?</p>`;
+  else if (q.t==="tf") head = `<p class="q">${esc(q.q)}</p>`;
+  else head = `<p class="q">${esc(q.q)}</p>`;
+  const letters = q.t==="tf" ? "AB" : "ABCDE";
+  c.innerHTML = `
+    <div class="tag"><span>${esc(ex.name)} · ${esc(ex.ch)} · Question ${q.n}</span><span class="pill">${TNAME[q.t]}</span></div>
+    ${head}
+    <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="k">${letters[j]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+    <div class="fb" id="fb" role="status"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prev" ${i===0?"disabled":""}>Back</button>
+      <span class="count">${i+1} / ${order.length}</span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn red" id="reveal" hidden>Show answer</button>
+        <button class="btn ghost" id="skip">Skip</button>
+        <button class="btn" id="next" hidden>${i===order.length-1?"Finish":"Next question"}</button>
+      </span>
+    </div>`;
+  drawDots();
+}
+
+function feedback(cls, title, body){
+  const f = $("fb");
+  f.className = "fb show " + cls;
+  f.innerHTML = `<h3>${esc(title)}</h3><p>${esc(body)}</p>`;
+}
+
+function answer(j){
+  if (done || !order.length) return;
+  const q = order[i];
+  const btn = document.querySelector(`.opt[data-j="${j}"]`);
+  if (!btn || btn.disabled) return;
+  if (j === q.a) {
+    done = true;
+    btn.classList.add("yes");
+    document.querySelectorAll(".opt").forEach(b => b.disabled = true);
+    if (tries === 0) {
+      S.st[q.k] = "r"; S.fish += 10; streak++;
+      if (streak > S.best) S.best = streak;
+      let msg = pick(PRAISE);
+      if (streak % 5 === 0) { S.gifts++; msg = `${streak} in a row! A present appears under the tree!`; }
+      say(msg, "happy"); chime();
+      feedback("good", "Correct on the first try!", "+10 fish treats, and an ornament goes on the tree.");
+    } else {
+      S.st[q.k] = "h"; S.fish += 3;
+      say("You got it! The hint helped.", "happy"); chime();
+      feedback("good", "Correct!", "+3 fish treats. Since you needed a hint, it stays in your Missed pile until you get it right on the first try.");
+    }
+    $("reveal").hidden = true; $("skip").hidden = true; $("next").hidden = false;
+    $("next").focus();
+    save(); scene(); drawDecks(); drawDots();
+  } else {
+    tries++; streak = 0;
+    btn.classList.add("no"); btn.disabled = true;
+    S.st[q.k] = "m";
+    say(pick(OOPS), "sad"); thud();
+    feedback("hint", tries > 1 ? "Still not it. Here's the hint again:" : "Not quite. Here's a hint:", q.h);
+    const left = [...document.querySelectorAll(".opt")].filter(b => !b.disabled).length;
+    if (tries >= 2 && left > 1) $("reveal").hidden = false;
+    save(); scene(); drawDecks(); drawDots();
+  }
+}
+
+function reveal(){
+  const q = order[i];
+  done = true;
+  document.querySelectorAll(".opt").forEach(b => b.disabled = true);
+  document.querySelector(`.opt[data-j="${q.a}"]`).classList.add("yes");
+  S.st[q.k] = "m";
+  const letters = q.t==="tf" ? "AB" : "ABCDE";
+  feedback("bad", `The answer is ${letters[q.a]}: ${q.o[q.a]}`, "Why: " + q.h + " This one is in your Missed pile, so you can try it again later.");
+  say("That one's tricky. We'll come back to it!", "sad");
+  $("reveal").hidden = true; $("skip").hidden = true; $("next").hidden = false; $("next").focus();
+  save(); scene(); drawDots();
+}
+
+function go(d){
+  if (!order.length) return;
+  const n = i + d;
+  if (n >= order.length) { finish(); return; }
+  if (n < 0) return;
+  i = n; fresh(); render(); scene();
+  $("card").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+
+function finish(){
+  const r = order.filter(q => S.st[q.k]==="r").length;
+  const m = order.filter(missed).length;
+  const label = DECKS.find(d=>d[0]===deck)[1];
+  modal("Meowy Christmas!", `You reached the end of ${label}. ${r} of ${order.length} right on the first try${m?`, and ${m} in your Missed pile to practice`:". Not a single miss, purr-fect"}!`,
+    [m?["Practice my missed ones","missed"]:null,["Start this set again","again"],["Close","close"]].filter(Boolean));
+  if (r===order.length) say("The whole tree is lit! You're a biology super-cat!", "happy");
+}
+
+/* ---------- jump dots ---------- */
+function drawDots(){
+  $("dots").innerHTML = order.map((q,j)=>{
+    const s = S.st[q.k]; const cls = (s||"") + (j===i?" cur":"");
+    return `<button class="${cls}" data-go="${j}" aria-label="Exam ${q.ex} question ${q.n}">${deck==="all"||deck==="missed"?q.ex+"·":""}${q.n}</button>`;
+  }).join("");
+  document.querySelectorAll(".dots button").forEach(b=>{ if (b.textContent.length>3) { b.style.width="auto"; b.style.padding="0 6px"; } });
+}
+
+/* ---------- scene ---------- */
+const SPOTS = [[150,72],[138,95],[163,100],[150,118],[125,126],[173,123],[140,141],[186,145],[114,150],[165,156],[150,176],[132,191],[190,196],[105,201],[160,206],[115,225],[86,229],[145,232],[176,225],[206,230]];
+const OCOL = ["#e23b4e","#f3c34b","#4fa3e0","#e9eef4","#d94f9a"];
+let lastLit = 0;
+function scene(){
+  const base = order.length ? order : [];
+  const r = base.filter(q => S.st[q.k]==="r").length;
+  const total = base.length || 1;
+  const lit = Math.round(SPOTS.length * r / total);
+  $("orns").innerHTML = SPOTS.map(([x,y],j)=> j < lit
+    ? `<g class="${j>=lastLit?"popin":""}"><line x1="${x}" y1="${y-11}" x2="${x}" y2="${y-7}" stroke="#ccc" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="7" fill="${OCOL[j%5]}" stroke="#0003"/><circle cx="${x-2.5}" cy="${y-2.5}" r="2" fill="#fff" opacity=".7"/></g>`
+    : `<circle cx="${x}" cy="${y}" r="2.5" fill="#fff" opacity=".18"/>`).join("");
+  lastLit = lit;
+  $("star").classList.toggle("on", base.length>0 && r===base.length);
+  const g = Math.min(S.gifts, 8);
+  const GP = [[70,262,"#4fa3e0"],[208,266,"#f3c34b"],[92,268,"#e9eef4"],[228,258,"#d94f9a"],[48,268,"#f3c34b"],[186,270,"#e23b4e"],[118,272,"#d94f9a"],[250,270,"#4fa3e0"]];
+  $("gifts").innerHTML = GP.slice(0,g).map(([x,y,c])=>`<g><rect x="${x-13}" y="${y}" width="26" height="${282-y+2}" rx="2" fill="${c}" stroke="#0004"/><rect x="${x-2}" y="${y}" width="4" height="${282-y+2}" fill="#c8263a"/><path d="M${x} ${y} q-8 -9 -11 -2 q3 4 11 2 q8 -9 11 -2 q-3 4 -11 2" fill="#c8263a"/></g>`).join("");
+  $("sOrn").textContent = `${r}/${base.length}`;
+  $("sFish").textContent = S.fish;
+  $("sStreak").textContent = streak;
+  $("sGift").textContent = S.gifts;
+  $("barfill").style.width = base.length ? ((i+ (done?1:0)) / base.length * 100) + "%" : "0%";
+}
+let sayT;
+function say(t, mood){
+  $("bubble").textContent = t;
+  const sc = $("scene");
+  sc.classList.remove("happy","sad"); void sc.offsetWidth;
+  if (mood) sc.classList.add(mood);
+  clearTimeout(sayT); sayT = setTimeout(()=>sc.classList.remove("happy","sad"), 1800);
+}
+
+/* ---------- sound ---------- */
+let ac;
+function tone(f, t0, dur, type, vol){
+  if (S.mute) return;
+  try {
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(vol, ac.currentTime+t0);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime+t0+dur);
+    o.connect(g).connect(ac.destination); o.start(ac.currentTime+t0); o.stop(ac.currentTime+t0+dur);
+  } catch(e) {}
+}
+const chime = () => { tone(1319,0,.25,"sine",.18); tone(1568,.1,.3,"sine",.16); tone(2093,.2,.45,"sine",.12); };
+const thud = () => { tone(196,0,.25,"triangle",.2); tone(147,.12,.3,"triangle",.18); };
+
+/* ---------- modal ---------- */
+function modal(title, body, btns){
+  $("mTitle").textContent = title; $("mBody").textContent = body;
+  $("mBtns").innerHTML = btns.map(([l,a],j)=>`<button class="btn ${j===0?"":"ghost"}" data-m="${a}">${esc(l)}</button>`).join("");
+  $("modal").classList.add("show");
+  $("mBtns").querySelector("button").focus();
+}
+$("mBtns").addEventListener("click", e => {
+  const a = e.target.closest("button")?.dataset.m; if (!a) return;
+  $("modal").classList.remove("show");
+  if (a==="missed") { deck = "missed"; build(); }
+  else if (a==="again") { build(); }
+  else if (a==="wipe") { S = {st:{},fish:0,best:0,gifts:0,mute:S.mute}; streak = 0; save(); build(); say("Fresh start! Let's deck the halls again.", "happy"); }
+});
+
+/* ---------- events ---------- */
+$("decks").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; deck = b.dataset.d; build(); say(deck==="missed"?"Let's practice the tricky ones!":`On to ${DECKS.find(d=>d[0]===deck)[1]}! Meow!`); });
+$("type").addEventListener("change", e => { type = e.target.value; build(); });
+$("shuf").addEventListener("click", e => { shuffled = !shuffled; e.currentTarget.setAttribute("aria-pressed", shuffled); e.currentTarget.textContent = shuffled ? "Order: shuffled" : "Order: as on the exam"; build(); });
+$("mute").addEventListener("click", e => { S.mute = !S.mute; save(); e.currentTarget.setAttribute("aria-pressed", S.mute); e.currentTarget.textContent = S.mute ? "Sound: off" : "Sound: on"; });
+$("reset").addEventListener("click", () => modal("Reset progress?", "This clears every ornament, fish treat, present and your Missed pile on this device.", [["Yes, start over","wipe"],["Cancel","close"]]));
+$("card").addEventListener("click", e => {
+  const o = e.target.closest(".opt"); if (o) { answer(+o.dataset.j); return; }
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id==="next"||b.id==="skip") go(1);
+  else if (b.id==="prev") go(-1);
+  else if (b.id==="reveal") reveal();
+});
+$("dots").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; i = +b.dataset.go; fresh(); render(); scene(); $("card").scrollIntoView({block:"nearest",behavior:"smooth"}); });
+document.addEventListener("keydown", e => {
+  if ($("modal").classList.contains("show")) { if (e.key==="Escape") $("modal").classList.remove("show"); return; }
+  if (e.target.tagName==="SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  let j = "abcde".indexOf(k); if (j<0) j = "12345".indexOf(k);
+  if (j>=0 && k.length===1) { answer(j); return; }
+  if (e.key==="Enter" && done && e.target.tagName!=="BUTTON" && e.target.tagName!=="SUMMARY") { e.preventDefault(); go(1); }
+  else if (e.key==="ArrowRight") go(1);
+  else if (e.key==="ArrowLeft") go(-1);
+});
+
+/* ---------- snow ---------- */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  $("snow").innerHTML = Array.from({length:40},()=>{
+    const s = 3 + Math.random()*5;
+    return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s;opacity:${.3+Math.random()*.6}"></i>`;
+  }).join("");
+}
+
+$("mute").setAttribute("aria-pressed", S.mute); $("mute").textContent = S.mute ? "Sound: off" : "Sound: on";
+build();
+}
+</script>
+</body>
+</html>
